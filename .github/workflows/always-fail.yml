@@ -1,0 +1,17 @@
+name: Always Fail
+
+on:
+  pull_request:
+    branches: [ main ]   # ensure it runs on PRs to main
+  workflow_dispatch:     # let you run it manually from the UI for testing
+
+# non-zero exit code marks the step/job as failed
+jobs:
+  fail:
+    name: Always Fail Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Intentionally fail
+        run: |
+          echo "This check always fails"
+          exit 1
